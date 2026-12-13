@@ -115,18 +115,21 @@
     $$(".screen__inner").forEach((el) => el.classList.remove("q-wait"));
 
     const active = $(".screen.is-active");
+    if (INTRO_AUDIO[name]) playIntro(name);
     if (name === "vsl") {
       mountMini();
     } else if (name !== "hook") {
       let cfg = null;
       if (name === "result") cfg = { src: resultVideo, reveal: true };
       else if (name === "offer") cfg = { src: "assets/video/quiz/m06.mp4", muted: true, loop: true };
-      else if (name === "name") cfg = { src: VIDEOS.q2, muted: true, loop: true };
-      else if (name === "q1") cfg = { src: VIDEOS.q2, muted: true, loop: true, reveal: true };
+      else if (name === "name") cfg = { still: "assets/img/vsl-poster.jpg" };
+      else if (name === "q1") cfg = { still: "assets/img/vsl-poster.jpg", reveal: true };
       else if (VIDEOS[name]) cfg = { src: VIDEOS[name], reveal: name !== "analysis" };
-      if (active && cfg && cfg.src) mountQVideo(active, cfg.src, cfg);
+      if (active && cfg) {
+        if (cfg.still) mountStill(active, cfg.still, cfg);
+        else if (cfg.src) mountQVideo(active, cfg.src, cfg);
+      }
     }
-    if (INTRO_AUDIO[name]) playIntro(name);
     updateSoundBtn();
 
     if (name === "offer") {
@@ -141,6 +144,38 @@
   }
 
   /* vídeo da apresentadora em cada etapa */
+  function mountStill(screenEl, src, opts = {}) {
+    if (!screenEl) return;
+    let still = screenEl.querySelector(".qstill");
+    if (!still) {
+      still = document.createElement("div");
+      still.className = "qstill";
+      screenEl.prepend(still);
+    }
+    still.style.backgroundImage = `url('${src}')`;
+    const qv = screenEl.querySelector(".qvideo");
+    if (qv) qv.style.display = "none";
+
+    if (opts.reveal) {
+      const inner = screenEl.querySelector(".screen__inner");
+      if (inner) {
+        inner.classList.add("q-wait");
+        const reveal = () => inner.classList.remove("q-wait");
+        const schedule = () => {
+          const d = introAudio && Number.isFinite(introAudio.duration) ? introAudio.duration : 0;
+          clearTimeout(revealTimer);
+          revealTimer = setTimeout(reveal, d > 1.5 ? (d - 1) * 1000 : 1200);
+        };
+        if (introAudio) {
+          introAudio.addEventListener("loadedmetadata", schedule, { once: true });
+          if (introAudio.readyState >= 1) schedule();
+        }
+        clearTimeout(revealFallback);
+        revealFallback = setTimeout(reveal, 16000);
+      }
+    }
+  }
+
   function mountQVideo(screenEl, src, opts = {}) {
     if (!screenEl) return;
     let panel = screenEl.querySelector(".qvideo");

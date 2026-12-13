@@ -36,6 +36,14 @@
 .qvideo__play svg{width:24px;height:24px;margin-left:3px}
 .mini-progress{text-align:center;font-size:11px;letter-spacing:.16em;color:var(--muted);margin:8px 0 0;text-transform:uppercase}
 
+/* fundo estático (Nome/Q1) — sem lábios fora de sincronia */
+.qstill{
+  position:absolute;inset:0;z-index:0;
+  background-size:cover;background-position:center top;
+  animation:stillZoom 20s ease-in-out infinite alternate;
+}
+@keyframes stillZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+
 /* botão de som */
 .sound-btn{
   position:fixed;right:14px;top:calc(env(safe-area-inset-top) + 54px);z-index:40;
