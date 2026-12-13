@@ -1,0 +1,72 @@
+/* ============================================================
+   PÁGINA DE OFERTA (pós-diagnóstico)
+   ============================================================ */
+
+.offer-page{position:relative;z-index:2;padding-bottom:20px}
+.offer-hero{padding:38px 0 30px;text-align:center}
+.offer-hero .wrap{display:flex;flex-direction:column;align-items:center}
+.offer-title{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(30px,8vw,44px);line-height:1.04;letter-spacing:.01em;
+  text-transform:uppercase;margin:16px 0 12px;max-width:720px;
+}
+.offer-title .gold{color:var(--gold2)}
+.offer-sub{font-size:14px;line-height:1.6;color:var(--muted);max-width:520px;margin:0 0 20px}
+.offer-sub b{color:var(--gold2)}
+
+.offer-hero .player{max-width:320px;margin:0 auto 6px}
+.mini-progress{text-align:center;font-size:10.5px;letter-spacing:.16em;color:var(--muted);margin:8px 0 0;text-transform:uppercase}
+
+.offer-section{padding:44px 0;border-top:1px solid rgba(255,255,255,.06)}
+.offer-section .wrap{text-align:left}
+.offer-section .h2{max-width:640px}
+.offer-section--price{background:linear-gradient(180deg,rgba(31,196,122,.06),transparent)}
+.offer-section--price .wrap,.offer-final .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+/* provas sociais */
+.proof-grid{display:grid;gap:10px;margin:22px 0}
+@media(min-width:700px){.proof-grid{grid-template-columns:1fr 1fr}}
+.proof-card{
+  display:flex;gap:12px;align-items:flex-start;padding:14px;
+  border:1px solid rgba(255,255,255,.08);border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.18));
+}
+.proof-avatar{
+  flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-size:18px;color:#120d08;
+  background:linear-gradient(145deg,var(--a,#e9c46a),var(--b,#4a1420));
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.proof-body{flex:1;min-width:0}
+.proof-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.proof-top strong{font-size:13px}
+.proof-verified{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);white-space:nowrap}
+.proof-body p{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 8px}
+.proof-result{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.proof-result b{font-family:var(--display);font-weight:400;font-size:16px;color:var(--gold2)}
+
+.proof-numbers{
+  display:flex;gap:8px;justify-content:center;margin-top:18px;
+}
+.proof-numbers div{
+  flex:1;max-width:150px;text-align:center;padding:10px 6px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.2);
+}
+.proof-numbers strong{display:block;font-family:var(--display);font-weight:400;font-size:20px;color:var(--gold2);line-height:1}
+.proof-numbers span{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* preço e urgência */
+.offer-section--price .countdown{max-width:420px;width:100%;margin:24px auto 18px}
+.offer-section--price .price{margin:10px 0 6px}
+.offer-section--price .guarantee{text-align:left;max-width:560px;width:100%;margin:18px auto}
+.offer-section--price .cta{margin-top:18px}
+
+.offer-final{padding:54px 0 60px;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
+.offer-final .h2{max-width:640px}
+
+/* responsivo */
+@media(max-width:420px){
+  .proof-avatar{width:40px;height:40px;font-size:16px}
+  .proof-body p{font-size:11.5px}
+  .offer-title{font-size:clamp(26px,7.6vw,36px)}
+}

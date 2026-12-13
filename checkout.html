@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#06130d" />
+<meta name="robots" content="noindex" />
+<title>Checkout · LottoApp Mega da Virada</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/checkout.css" />
+</head>
+<body>
+
+<div class="noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html">LOTTO<span>APP</span></a>
+  <div class="topbar__right"><span class="topbar__label">CHECKOUT SEGURO</span></div>
+</header>
+
+<main class="checkout-page">
+  <div class="wrap">
+    <span class="eyebrow">ÚLTIMO PASSO</span>
+    <h1 class="h2">Falta só o seu acesso, <span data-nome>você</span>.</h1>
+    <p class="lead reserve-line">Sua vaga está reservada por <b id="reserve">15:00</b>.</p>
+
+    <div class="order">
+      <div class="order__row"><span>LottoApp completo</span><span>R$ 27</span></div>
+      <div class="order__row"><span>Bônus R$ 1.000 para apostas</span><span class="gold">incluso</span></div>
+      <div class="order__row"><span>Garantia de 90 dias</span><span class="gold">incluso</span></div>
+      <div class="order__row order__row--total"><span>Total</span><b>R$ 27</b></div>
+    </div>
+
+    <form id="payForm" novalidate>
+      <div class="field">
+        <label for="fName">Seu nome</label>
+        <input id="fName" type="text" placeholder="Como podemos te chamar" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="fEmail">Seu e-mail</label>
+        <input id="fEmail" type="email" placeholder="onde enviamos o acesso" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label>Forma de pagamento</label>
+        <div class="pay-methods" id="pays">
+          <button type="button" class="pay is-on" data-pay="pix">Pix</button>
+          <button type="button" class="pay" data-pay="cartao">Cartão</button>
+          <button type="button" class="pay" data-pay="boleto">Boleto</button>
+        </div>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent" />
+        <span>Concordo em receber o produto e comunicações do LottoApp. Posso cancelar quando quiser.</span>
+      </label>
+
+      <button class="cta cta--big" id="payBtn" type="submit">PAGAR R$ 27 E RECEBER AGORA</button>
+      <p class="hero__micro">Compra segura · Garantia de 90 dias</p>
+    </form>
+
+    <div class="guarantee-small">
+      <b>Risco zero:</b> se não lucrar R$ 100.000 em 90 dias, devolvemos tudo e ainda pagamos R$ 1.000.
+    </div>
+
+    <a class="back-link" href="oferta.html" id="backOffer">Voltar à oferta</a>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/checkout.js"></script>
+</body>
+</html>

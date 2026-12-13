@@ -412,7 +412,16 @@
     $$("[data-next]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.next;
-        if (target === "vsl") track("quiz_cta", { profile: $("#resultProfile").textContent });
+        if (target === "vsl") {
+          track("quiz_cta", { profile: $("#resultProfile").textContent });
+          const q = new URLSearchParams();
+          if (state.name) q.set("nome", state.name);
+          const prof = $("#resultProfile").textContent;
+          if (prof) q.set("perfil", prof);
+          if (state.q3Label) q.set("sonho", state.q3Label);
+          window.location.href = `oferta.html?${q.toString()}`;
+          return;
+        }
         show(target);
       });
     });
