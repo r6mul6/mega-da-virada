@@ -418,6 +418,10 @@
     });
 
     track("quiz_view");
+
+    if (new URLSearchParams(location.search).get("started") === "1") {
+      show("name");
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

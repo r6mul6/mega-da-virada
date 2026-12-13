@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#06130d" />
+<meta name="robots" content="noindex" />
+<title>A brecha da Mega da Virada · LottoApp</title>
+<meta name="description" content="O jogo foi feito para você perder. Até agora. Assista aos 52 segundos que podem mudar o seu 2027." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/quiz.css" />
+<link rel="stylesheet" href="assets/css/capa.css" />
+</head>
+<body class="quiz-body">
+
+<div class="noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html">LOTTO<span>APP</span></a>
+  <div class="topbar__right"><span class="topbar__label">MEGA DA VIRADA 2026</span></div>
+</header>
+
+<main class="quiz" id="capa">
+
+  <section class="screen is-active">
+    <div class="qvideo" id="videoWrap">
+      <video id="coverVideo" playsinline preload="metadata" poster="assets/img/hook-poster.jpg">
+        <source src="assets/video/hook.mp4" type="video/mp4" />
+      </video>
+      <button class="qvideo__play" id="playBtn" aria-label="Assistir ao vídeo">
+        <span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+
+    <div class="screen__inner cover-inner">
+      <div class="cover-top">
+        <div class="badge"><span class="dot"></span> ACESSO EXCLUSIVO · VÍDEO LIBERADO</div>
+        <h1 class="cover-title">O jogo foi feito para você <span class="muted-word">perder</span>.<br><em>Até agora.</em></h1>
+        <p class="cover-sub">Um ex-engenheiro da OpenAI encontrou a brecha que a Caixa não queria que ninguém soubesse — e revelou tudo em 52 segundos.</p>
+      </div>
+
+      <div class="cover-bottom">
+        <div class="cover-proof">
+          <div><strong>131x</strong><span>vitórias</span></div>
+          <div><strong>R$ 289 mi</strong><span>em prêmios</span></div>
+          <div><strong>420 mil</strong><span>combinações</span></div>
+        </div>
+
+        <button class="cta cover-cta" id="quizBtn">QUERO DESCOBRIR MEU PERFIL</button>
+        <p class="hero__micro">Teste gratuito · 4 perguntas · Resultado imediato</p>
+        <button class="cover-skip" id="skipBtn" type="button">Pular vídeo e fazer o teste</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/capa.js"></script>
+</body>
+</html>
