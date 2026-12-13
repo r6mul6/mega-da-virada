@@ -111,6 +111,46 @@ confident. Lip sync to @audio1. No text, no music.
 
 ---
 
+# FECHAMENTO — após os depoimentos
+
+**Headline**
+> A Mega da Virada é em 31 de dezembro. Você tem duas escolhas.
+
+**Sub**
+> Você pode fechar esta página e continuar jogando no aniversário, no palpite, no "vai que". Ou pode entrar em 2027 com o mesmo mapa que fez essas pessoas acertarem.
+
+**Card 1 — Continuar como está**
+- Jogar no aniversário e no palpite
+- Rezar para um dia ganhar
+- Entrar em 2027 do mesmo jeito
+- Ver a Mega da Virada passar mais uma vez
+
+**Card 2 — Entrar com o mapa**
+- Jogar com 420 mil combinações analisadas
+- Receber os números com maior chance
+- Chegar na Mega da Virada preparado
+- Começar 2027 com um plano, não com uma promessa
+
+**Frase de contraste**
+> A diferença entre as duas não é R$ 27. É um ano.
+
+**Parágrafo emocional**
+> Daqui a um ano, você pode estar exatamente onde está agora — mesmos números, mesmas promessas, mesma sensação de que o ano passou e nada mudou. Ou pode olhar para trás e pensar: foi ali, naquele 31 de dezembro, que tudo começou a mudar.
+
+**Reforço de garantia**
+> E o risco não é seu. Se em 90 dias você não lucrar R$ 100.000, devolvemos 100% do seu dinheiro — e ainda pagamos R$ 1.000.
+
+**CTA**
+> GARANTIR MEU ACESSO AGORA
+
+**Microcopy**
+> R$ 27 · 12x R$ 2,25 · Acesso imediato · Garantia de 90 dias
+
+**P.S.**
+> Se você chegou até aqui, uma parte de você já decidiu. Confia nela.
+
+---
+
 # Copy da página de oferta
 
 **Headline**
