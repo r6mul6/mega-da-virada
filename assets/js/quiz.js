@@ -14,11 +14,6 @@
     analysis: "assets/video/quiz/analysis.mp4",
   };
   const MINI_VSL = ["m02", "m03", "m05", "m06"].map((n) => `assets/video/quiz/${n}.mp4`);
-  const INTRO_AUDIO = {
-    name: "assets/audio/quiz/name.mp3",
-    q1: "assets/audio/quiz/q1.mp3",
-  };
-  let introAudio = null;
   let resultVideo = "";
   let miniIdx = -1;
   let revealTimer = null;
@@ -67,22 +62,7 @@
 
   /* ================= som ================= */
   function activeSoundEl() {
-    if (introAudio) return introAudio;
     return document.querySelector(".screen.is-active video:not([data-bg])");
-  }
-  function stopIntro() {
-    if (introAudio) {
-      try { introAudio.pause(); introAudio.currentTime = 0; } catch (e) {}
-      introAudio = null;
-    }
-  }
-  function playIntro(name) {
-    stopIntro();
-    const src = INTRO_AUDIO[name];
-    if (!src) return;
-    introAudio = new Audio(src);
-    introAudio.volume = 1;
-    introAudio.play().catch(() => {});
   }
   function updateSoundBtn() {
     const b = $("#soundBtn");
@@ -109,25 +89,21 @@
   function show(name) {
     $$(".screen").forEach((s) => s.classList.toggle("is-active", s.dataset.screen === name));
     $$("video").forEach((v) => { try { v.pause(); } catch (e) {} });
-    stopIntro();
     clearTimeout(revealTimer);
     clearTimeout(revealFallback);
     $$(".screen__inner").forEach((el) => el.classList.remove("q-wait"));
 
     const active = $(".screen.is-active");
-    if (INTRO_AUDIO[name]) playIntro(name);
     if (name === "vsl") {
       mountMini();
     } else if (name !== "hook") {
       let cfg = null;
       if (name === "result") cfg = { src: resultVideo, reveal: true };
       else if (name === "offer") cfg = { src: "assets/video/quiz/m06.mp4", muted: true, loop: true };
-      else if (name === "name") cfg = { still: "assets/img/vsl-poster.jpg" };
-      else if (name === "q1") cfg = { still: "assets/img/vsl-poster.jpg", reveal: true };
+      else if (name === "name") cfg = { src: "assets/video/hook.mp4" };
       else if (VIDEOS[name]) cfg = { src: VIDEOS[name], reveal: name !== "analysis" };
       if (active && cfg) {
-        if (cfg.still) mountStill(active, cfg.still, cfg);
-        else if (cfg.src) mountQVideo(active, cfg.src, cfg);
+        if (cfg.src) mountQVideo(active, cfg.src, cfg);
       }
     }
     updateSoundBtn();
@@ -279,9 +255,9 @@
   };
 
   function profileFor(points) {
-    if (points <= 2) return PROFILES.desconfiado;
-    if (points <= 5) return PROFILES.persistente;
-    if (points <= 7) return PROFILES.quase;
+    if (points <= 1) return PROFILES.desconfiado;
+    if (points <= 3) return PROFILES.persistente;
+    if (points <= 4) return PROFILES.quase;
     return PROFILES.predestinado;
   }
 
@@ -389,7 +365,7 @@
     const go = () => {
       state.name = input.value.trim().slice(0, 40);
       track("quiz_name", { hasName: Boolean(state.name) });
-      show("q1");
+      show("q2");
     };
     next.addEventListener("click", go);
     input.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
