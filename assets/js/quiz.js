@@ -14,6 +14,11 @@
     analysis: "assets/video/quiz/analysis.mp4",
   };
   const MINI_VSL = ["m02", "m03", "m05", "m06"].map((n) => `assets/video/quiz/${n}.mp4`);
+  const INTRO_AUDIO = {
+    name: "assets/audio/quiz/name.mp3",
+    q1: "assets/audio/quiz/q1.mp3",
+  };
+  let introAudio = null;
   let resultVideo = "";
   let miniIdx = -1;
   let revealTimer = null;
@@ -61,14 +66,29 @@
   }
 
   /* ================= som ================= */
-  function activeSoundVideo() {
+  function activeSoundEl() {
+    if (introAudio) return introAudio;
     return document.querySelector(".screen.is-active video:not([data-bg])");
+  }
+  function stopIntro() {
+    if (introAudio) {
+      try { introAudio.pause(); introAudio.currentTime = 0; } catch (e) {}
+      introAudio = null;
+    }
+  }
+  function playIntro(name) {
+    stopIntro();
+    const src = INTRO_AUDIO[name];
+    if (!src) return;
+    introAudio = new Audio(src);
+    introAudio.volume = 1;
+    introAudio.play().catch(() => {});
   }
   function updateSoundBtn() {
     const b = $("#soundBtn");
     if (!b) return;
-    const v = activeSoundVideo();
-    const off = !v || v.muted;
+    const el = activeSoundEl();
+    const off = !el || el.muted;
     b.classList.toggle("off", off);
     b.setAttribute("aria-label", off ? "Ativar som" : "Desativar som");
   }
@@ -76,12 +96,12 @@
     const b = $("#soundBtn");
     if (!b) return;
     b.addEventListener("click", () => {
-      const v = activeSoundVideo();
-      if (!v) { toast("Este trecho não tem áudio."); return; }
-      v.muted = !v.muted;
-      if (!v.muted) { v.volume = 1; v.play().catch(() => {}); }
+      const el = activeSoundEl();
+      if (!el) { toast("Este trecho não tem áudio."); return; }
+      el.muted = !el.muted;
+      if (!el.muted) { el.volume = 1; el.play().catch(() => {}); }
       updateSoundBtn();
-      toast(v.muted ? "Som desligado" : "Som ligado");
+      toast(el.muted ? "Som desligado" : "Som ligado");
     });
   }
 
@@ -89,6 +109,7 @@
   function show(name) {
     $$(".screen").forEach((s) => s.classList.toggle("is-active", s.dataset.screen === name));
     $$("video").forEach((v) => { try { v.pause(); } catch (e) {} });
+    stopIntro();
     clearTimeout(revealTimer);
     clearTimeout(revealFallback);
     $$(".screen__inner").forEach((el) => el.classList.remove("q-wait"));
@@ -105,6 +126,7 @@
       else if (VIDEOS[name]) cfg = { src: VIDEOS[name], reveal: name !== "analysis" };
       if (active && cfg && cfg.src) mountQVideo(active, cfg.src, cfg);
     }
+    if (INTRO_AUDIO[name]) playIntro(name);
     updateSoundBtn();
 
     if (name === "offer") {
@@ -316,10 +338,8 @@
 
           track("quiz_q" + q, { answer: label, points });
 
-          setTimeout(() => {
-            if (q === 4) runAnalysis();
-            else show(order[q]);
-          }, 320);
+          if (q === 4) runAnalysis();
+          else show(order[q]);
         });
       });
     });
