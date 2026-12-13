@@ -70,3 +70,44 @@
   .proof-body p{font-size:11.5px}
   .offer-title{font-size:clamp(26px,7.6vw,36px)}
 }
+
+/* ---------------- fechamento ---------------- */
+.offer-closing{
+  padding:48px 0;
+  border-top:1px solid rgba(255,255,255,.06);
+  background:radial-gradient(70% 50% at 50% 0%, rgba(233,196,106,.08), transparent 70%);
+}
+.offer-closing .wrap{text-align:center;display:flex;flex-direction:column;align-items:center}
+.offer-closing .h2{max-width:680px}
+.choice-grid{display:grid;gap:10px;width:100%;max-width:640px;margin:24px 0 18px;text-align:left}
+@media(min-width:700px){.choice-grid{grid-template-columns:1fr 1fr}}
+.choice{
+  padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.18));
+}
+.choice h3{font-family:var(--display);font-weight:400;font-size:18px;margin:0;text-transform:uppercase}
+.choice--bad h3{color:rgba(244,246,242,.6)}
+.choice--good h3{color:var(--gold2)}
+.choice ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.choice li{position:relative;padding-left:22px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.choice li::before{position:absolute;left:0;top:0;font-weight:800}
+.choice--bad li::before{content:"✕";color:#ff7a7a}
+.choice--good li::before{content:"✓";color:var(--green)}
+.choice--good{border-color:rgba(31,196,122,.4);background:linear-gradient(180deg,rgba(31,196,122,.1),rgba(0,0,0,.2))}
+.closing-line{font-size:16px;line-height:1.5;color:var(--cream);margin:0 0 18px;max-width:620px}
+.closing-line b{color:var(--gold2)}
+
+/* CTA fixo */
+.offer-sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px var(--pad) calc(env(safe-area-inset-bottom) + 12px);
+  background:rgba(6,19,13,.94);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(233,196,106,.2);
+  transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.offer-sticky.show{transform:none}
+.offer-sticky__info{display:flex;flex-direction:column;line-height:1.1}
+.offer-sticky__info strong{font-family:var(--display);font-weight:400;font-size:22px;color:var(--gold2)}
+.offer-sticky__info span{font-size:10.5px;color:var(--muted)}
+@media(min-width:720px){.offer-sticky{display:none}}

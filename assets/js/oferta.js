@@ -85,4 +85,19 @@
   }
   tick();
   setInterval(tick, 1000);
+
+  /* CTA fixo após rolar */
+  const sticky = $("#offerSticky");
+  if (sticky) {
+    let shown = false;
+    const onScroll = () => {
+      const should = window.scrollY > 650;
+      if (should !== shown) {
+        shown = should;
+        sticky.classList.toggle("show", should);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 })();
