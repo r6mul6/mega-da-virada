@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#06130d" />
+<meta name="robots" content="noindex" />
+<title>Diagnóstico da Sorte · LottoApp</title>
+<meta name="description" content="Descubra em 60 segundos se você tem o perfil que a IA da loteria procura." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/quiz.css" />
+</head>
+<body class="quiz-body">
+
+<div class="noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html">LOTTO<span>APP</span></a>
+  <div class="topbar__right"><span class="topbar__label">DIAGNÓSTICO DA SORTE</span></div>
+</header>
+
+<main class="quiz" id="quiz">
+
+  <button class="sound-btn" id="soundBtn" type="button" aria-label="Som">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17 8.5a5 5 0 0 1 0 7"/></svg>
+  </button>
+
+  <!-- ================= HOOK ================= -->
+  <section class="screen is-active" data-screen="hook">
+    <div class="wrap screen__inner">
+      <div class="badge"><span class="dot"></span> MEGA DA VIRADA 2026</div>
+      <h1 class="hero__title quiz__title">Descubra em 60 segundos se você tem o perfil que a <em>IA da loteria</em> procura.</h1>
+      <p class="hero__sub">Responda 4 perguntas. No final, você recebe o seu diagnóstico — e os números que a IA calcularia para você.</p>
+
+      <div class="player">
+        <div class="player__frame">
+          <video id="hookVideo" playsinline preload="metadata" poster="assets/img/hook-poster.jpg">
+            <source src="assets/video/hook.mp4" type="video/mp4" />
+          </video>
+          <button class="player__overlay" id="hookPlay" aria-label="Assistir ao vídeo">
+            <span class="player__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="player__hint">Clique para assistir</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="cta" data-next="name">FAZER O TESTE AGORA</button>
+      <p class="hero__micro">Teste gratuito · 4 perguntas · Resultado imediato</p>
+    </div>
+  </section>
+
+  <!-- ================= NOME ================= -->
+  <section class="screen" data-screen="name">
+    <div class="wrap screen__inner">
+      <div class="qbar"><i style="width:20%"></i></div>
+      <span class="eyebrow">PASSO 1 DE 5 · IDENTIFICAÇÃO</span>
+      <h2 class="h2">Me diz o seu nome. Eu não abro diagnóstico de desconhecido.</h2>
+      <p class="lead">O que eu vou te mostrar é sobre você. E eu não erro o alvo.</p>
+
+      <div class="field">
+        <label for="qName">Seu primeiro nome</label>
+        <input id="qName" type="text" placeholder="Digite seu nome" autocomplete="given-name" maxlength="40" />
+      </div>
+
+      <button class="cta" id="nameNext">ABRIR MEU DIAGNÓSTICO</button>
+      <p class="hero__micro">Ninguém está vendo. E eu não guardo o que você escrever.</p>
+    </div>
+  </section>
+
+  <!-- ================= Q1 ================= -->
+  <section class="screen" data-screen="q1">
+    <div class="wrap screen__inner">
+      <div class="qbar"><i style="width:30%"></i></div>
+      <span class="eyebrow">PASSO 2 DE 5 · O TAMANHO DO VÍCIO</span>
+      <h2 class="h2">Há quanto tempo você joga dinheiro na loteria?</h2>
+      <p class="lead">Não mente. O tamanho do seu prejuízo define o tamanho do seu próximo acerto.</p>
+      <div class="opt-list" data-q="1">
+        <button class="opt-card" data-points="0" data-label="Nunca joguei — ainda"><span>01</span>Nunca joguei — ainda</button>
+        <button class="opt-card" data-points="1" data-label="Comecei faz pouco tempo"><span>02</span>Comecei faz pouco tempo</button>
+        <button class="opt-card" data-points="2" data-label="Jogo há anos e não paro"><span>03</span>Jogo há anos e não paro</button>
+        <button class="opt-card" data-points="3" data-label="Jogo desde sempre. É vício."><span>04</span>Jogo desde sempre. É vício.</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Q2 ================= -->
+  <section class="screen" data-screen="q2">
+    <div class="wrap screen__inner">
+      <div class="qbar"><i style="width:45%"></i></div>
+      <span class="eyebrow">PASSO 3 DE 5 · O SEU HISTÓRICO</span>
+      <h2 class="h2">Qual foi o maior prêmio que você já ganhou?</h2>
+      <p class="lead">Pode ser o trocado que você esconde da família. Eu quero a verdade.</p>
+      <div class="opt-list" data-q="2">
+        <button class="opt-card" data-points="0" data-label="Nunca ganhei nada. Só prejuízo."><span>01</span>Nunca ganhei nada. Só prejuízo.</button>
+        <button class="opt-card" data-points="1" data-label="Uns trocados que nem conto"><span>02</span>Uns trocados que nem conto</button>
+        <button class="opt-card" data-points="2" data-label="O suficiente pra acreditar que dá"><span>03</span>O suficiente pra acreditar que dá</button>
+        <button class="opt-card" data-points="3" data-label="Um prêmio que me deu esperança"><span>04</span>Um prêmio que me deu esperança</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Q3 ================= -->
+  <section class="screen" data-screen="q3">
+    <div class="wrap screen__inner">
+      <div class="qbar"><i style="width:60%"></i></div>
+      <span class="eyebrow">PASSO 4 DE 5 · O SEU SONHO</span>
+      <h2 class="h2">Se a IA te entregasse os números certos hoje, o que você resolveria primeiro?</h2>
+      <p class="lead">Não pense no que é bonito. Pense no que te tira o sono.</p>
+      <div class="opt-list" data-q="3">
+        <button class="opt-card" data-points="0" data-label="As dívidas que me sufocam"><span>01</span>As dívidas que me sufocam</button>
+        <button class="opt-card" data-points="0" data-label="A casa que eu prometi pra minha família"><span>02</span>A casa que eu prometi pra minha família</button>
+        <button class="opt-card" data-points="0" data-label="Parar de trabalhar pra outros"><span>03</span>Parar de trabalhar pra outros</button>
+        <button class="opt-card" data-points="0" data-label="Tirar minha família do aperto"><span>04</span>Tirar minha família do aperto</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Q4 ================= -->
+  <section class="screen" data-screen="q4">
+    <div class="wrap screen__inner">
+      <div class="qbar"><i style="width:75%"></i></div>
+      <span class="eyebrow">PASSO 5 DE 5 · A SUA CRENÇA</span>
+      <h2 class="h2">Você acredita que existe um padrão nos sorteios?</h2>
+      <p class="lead">Cuidado. A sua resposta diz se você vai continuar perdendo.</p>
+      <div class="opt-list" data-q="4">
+        <button class="opt-card" data-points="2" data-label="Sempre desconfiei que existe"><span>01</span>Sempre desconfiei que existe</button>
+        <button class="opt-card" data-points="0" data-label="Sempre achei que era só sorte"><span>02</span>Sempre achei que era só sorte</button>
+        <button class="opt-card" data-points="1" data-label="Nunca parei pra pensar. Só joguei."><span>03</span>Nunca parei pra pensar. Só joguei.</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ANÁLISE ================= -->
+  <section class="screen" data-screen="analysis">
+    <div class="wrap screen__inner center">
+      <div class="analysis">
+        <div class="analysis__ring"><span id="analysisPct">0%</span></div>
+        <h2 class="h2">Analisando o seu perfil…</h2>
+        <p class="analysis__sub">Não saia. Eu estou vendo algo que você não vê.</p>
+        <p class="analysis__text" id="analysisText">Cruzando 420.000 combinações…</p>
+        <div class="analysis__bar"><i id="analysisBar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTADO ================= -->
+  <section class="screen" data-screen="result">
+    <div class="wrap screen__inner">
+      <span class="eyebrow">DIAGNÓSTICO PRONTO</span>
+      <p class="result__hello" id="resultHello">Seu perfil é:</p>
+      <h1 class="result__profile" id="resultProfile">O Persistente</h1>
+      <div class="result__compat">
+        <div class="compat__ring"><span id="compatPct">84%</span></div>
+        <div>
+          <strong>Compatibilidade com o método</strong>
+          <span>Quanto maior, mais rápido a IA tende a encontrar os seus números.</span>
+        </div>
+      </div>
+      <p class="result__text" id="resultText"></p>
+      <p class="result__goal" id="resultGoal"></p>
+      <button class="cta" data-next="vsl">VER MEUS NÚMEROS AGORA</button>
+      <p class="hero__micro">O vídeo abaixo explica como a IA chegou nesse resultado.</p>
+    </div>
+  </section>
+
+  <!-- ================= VSL ================= -->
+  <section class="screen" data-screen="vsl">
+    <div class="wrap screen__inner">
+      <span class="eyebrow">A EXPLICAÇÃO</span>
+      <h2 class="h2">Assista antes de ver os números</h2>
+      <p class="lead">O ex-engenheiro da OpenAI mostra como a brecha funciona — e como você pode usá-la antes da Mega da Virada.</p>
+
+      <div class="player">
+        <div class="player__frame">
+          <video id="miniVsl" playsinline preload="metadata" poster="assets/img/vsl-poster.jpg"></video>
+          <button class="player__overlay" id="miniPlay" aria-label="Assistir ao vídeo">
+            <span class="player__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="player__hint">Clique para assistir</span>
+          </button>
+        </div>
+      </div>
+      <div class="mini-progress" id="miniProgress">1 / 4</div>
+
+      <button class="cta" data-next="offer">QUERO MEU ACESSO</button>
+      <p class="hero__micro">Vídeo liberado por tempo limitado · Mega da Virada 2026</p>
+    </div>
+  </section>
+
+  <!-- ================= OFERTA ================= -->
+  <section class="screen" data-screen="offer">
+    <div class="wrap screen__inner">
+      <span class="eyebrow">ACESSO LIBERADO</span>
+      <h2 class="h2" id="offerTitle">Seu acesso ao LottoApp está pronto.</h2>
+
+      <div class="stack">
+        <div class="item"><div class="item__ico">1</div><div class="item__txt"><h4>LottoApp completo</h4><p>Mega-Sena, Quina, Lotofácil e Lotomania.</p></div><span class="item__val">R$ 997</span></div>
+        <div class="item"><div class="item__ico">2</div><div class="item__txt"><h4>Atualizações e novos jogos</h4><p>O sistema evolui com os sorteios.</p></div><span class="item__val">incluso</span></div>
+        <div class="item"><div class="item__ico">3</div><div class="item__txt"><h4>Suporte 24h</h4><p>Equipe para te ajudar do primeiro ao último jogo.</p></div><span class="item__val">incluso</span></div>
+        <div class="item item--bonus"><div class="item__ico">🎁</div><div class="item__txt"><h4>Bônus: R$ 1.000</h4><p>Para você testar o sistema sem gastar do seu bolso.</p></div><span class="item__val">R$ 1.000</span></div>
+        <div class="item item--bonus"><div class="item__ico">🛡</div><div class="item__txt"><h4>Garantia de 90 dias + R$ 1.000</h4><p>Se não lucrar R$ 100.000, devolvemos tudo e ainda pagamos R$ 1.000.</p></div><span class="item__val">incluso</span></div>
+      </div>
+
+      <div class="price">
+        <span class="price__was">De R$ 147 por apenas</span>
+        <div class="price__now"><small>R$</small> 27</div>
+        <span class="price__inst">ou 12x de R$ 2,25 no cartão</span>
+      </div>
+
+      <a class="cta cta--big" href="#" id="checkoutBtn">GARANTIR MINHA VAGA</a>
+      <p class="hero__micro">Acesso imediato · Pagamento seguro · Garantia de 90 dias</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/quiz.js"></script>
+</body>
+</html>

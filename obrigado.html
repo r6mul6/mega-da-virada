@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#06130d" />
+<meta name="robots" content="noindex" />
+<title>Pagamento confirmado · LottoApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="index.html">LOTTO<span>APP</span></a>
+  <div class="topbar__right"><span class="topbar__label">ACESSO LIBERADO</span></div>
+</header>
+
+<main class="section" style="min-height:70vh;display:flex;align-items:center">
+  <div class="wrap" style="text-align:center">
+    <div class="guarantee__seal" style="margin:0 auto 20px;width:92px;height:92px;border-color:var(--green);color:var(--green)">
+      <span style="font-size:38px">✓</span>
+      <small>pago</small>
+    </div>
+
+    <span class="eyebrow">PAGAMENTO CONFIRMADO</span>
+    <h1 class="h2" style="max-width:620px;margin-left:auto;margin-right:auto">Seu acesso ao LottoApp está a caminho.</h1>
+    <p class="lead" style="margin:0 auto 22px;text-align:center">
+      Enviamos o link de acesso para o seu e-mail. Se não chegar em 5 minutos, confira a caixa de spam ou promoções.
+    </p>
+
+    <div class="stack" style="max-width:520px;margin:0 auto 26px;text-align:left">
+      <div class="item">
+        <div class="item__ico">1</div>
+        <div class="item__txt"><h4>Abra o e-mail</h4><p>Procure por "LottoApp — seu acesso".</p></div>
+      </div>
+      <div class="item">
+        <div class="item__ico">2</div>
+        <div class="item__txt"><h4>Entre no aplicativo</h4><p>Use o link do e-mail no celular ou no computador.</p></div>
+      </div>
+      <div class="item">
+        <div class="item__ico">3</div>
+        <div class="item__txt"><h4>Escolha a loteria e jogue</h4><p>Mega-Sena, Quina, Lotofácil ou Lotomania. A IA faz o resto.</p></div>
+      </div>
+    </div>
+
+    <a class="cta cta--big" href="#" id="openApp">ABRIR O LOTTOAPP</a>
+    <p class="micro">Guarde este e-mail. Ele é o seu comprovante de acesso.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="brand brand--footer">LOTTO<span>APP</span></div>
+    <p>Este site não é afiliado à Caixa Econômica Federal. Jogue com responsabilidade. Proibido para menores de 18 anos.</p>
+    <p class="footer__copy">© 2026 LottoApp.</p>
+  </div>
+</footer>
+
+<script>
+  // Troque pelo link real da área de membros/app.
+  var APP_URL = "";
+  document.getElementById("openApp").addEventListener("click", function (e) {
+    if (!APP_URL) { e.preventDefault(); alert("Link do app ainda não configurado."); return; }
+    this.href = APP_URL;
+  });
+</script>
+</body>
+</html>
